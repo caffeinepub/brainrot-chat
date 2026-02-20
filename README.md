@@ -1,2 +1,3 @@
-# brainrot-chat
-Exported from Caffeine project: Brainrot Chat
+## Brainrot Chat
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

@@ -1,0 +1,96 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-text-based-chat-interface-for-matched-users-to-communicate-in-real-time",
+      "featureTitle": "Implement text-based chat interface for matched users to communicate in real-time",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ChatWindow.tsx",
+        "frontend/src/components/MessageInput.tsx",
+        "frontend/src/components/MessageList.tsx",
+        "frontend/src/hooks/useChat.ts"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-meme-and-brainrot-content-library-that-users-can-browse-and-send-during-chats",
+      "featureTitle": "Add meme and brainrot content library that users can browse and send during chats",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/MemeLibrary.tsx",
+        "frontend/src/components/MemePicker.tsx",
+        "frontend/src/hooks/useMemes.ts"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-controls-for-users-to-skip-to-next-person-report-users-or-disconnect-from-chat",
+      "featureTitle": "Create controls for users to skip to next person, report users, or disconnect from chat",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ChatControls.tsx",
+        "frontend/src/hooks/useMatchmaking.ts"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-a-vibrant-playful-ui-with-energetic-colors-bold-typography-and-animated-transitions-that-reflect-internet-meme-culture",
+      "featureTitle": "Design a vibrant, playful UI with energetic colors, bold typography, and animated transitions that reflect internet meme culture",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/index.css",
+        "frontend/src/pages/ChatPage.tsx",
+        "frontend/src/pages/LandingPage.tsx",
+        "frontend/src/pages/WaitingPage.tsx",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

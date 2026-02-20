@@ -1,0 +1,155 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Brainrot Chat - Random Video Chat App with Meme Sharing",
+  "requirements": [
+    {
+      "id": "REQ-2",
+      "summary": "Implement text-based chat interface for matched users to communicate in real-time",
+      "acceptanceCriteria": [
+        "Chat messages appear instantly for both users",
+        "Chat history is visible during the active session",
+        "Users can see when the other person is typing",
+        "Chat resets when skipping to next person"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ChatWindow.tsx",
+          "operation": "create",
+          "description": "Create a chat window component that displays messages between matched users. Show message history, sender identification, timestamps, and typing indicators. Use polling to fetch new messages from the backend via sendMessage and related backend capabilities. Reset chat state when user skips to next person."
+        },
+        {
+          "path": "frontend/src/components/MessageList.tsx",
+          "operation": "create",
+          "description": "Create a message list component that renders all chat messages in chronological order. Display text messages and inline memes. Auto-scroll to newest messages. Handle message rendering for both sent and received messages with distinct styling."
+        },
+        {
+          "path": "frontend/src/components/MessageInput.tsx",
+          "operation": "create",
+          "description": "Create a message input component with text field and send button. Emit typing indicators when user is typing. Call backend sendMessage capability when sending messages. Provide access to meme picker for sending memes inline."
+        },
+        {
+          "path": "frontend/src/hooks/useChat.ts",
+          "operation": "create",
+          "description": "Create a custom hook to manage chat state, message polling, and real-time updates. Poll backend for new messages at regular intervals. Track chat session ID, message history, and typing state. Provide methods to send messages and reset chat."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire ChatWindow component into the main app routing. Set up route for active chat page that uses the ChatWindow component."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Add meme and brainrot content library that users can browse and send during chats",
+      "acceptanceCriteria": [
+        "Users can browse a collection of meme images",
+        "Users can send memes directly into the chat",
+        "Memes display inline with text messages",
+        "Meme library includes popular brainrot/internet culture content"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/MemeLibrary.tsx",
+          "operation": "create",
+          "description": "Create a meme library component that displays available memes in a grid or carousel. Fetch memes from backend using getAllMemes capability. Use the blob-storage component to display meme images via ExternalBlob.getDirectURL(). Verify the blob-storage component's usage instructions before implementing. Allow users to select memes to send in chat. Wire generated meme images from frontend/public/assets/generated/meme-1.dim_400x400.png through frontend/public/assets/generated/meme-8.dim_400x400.png as initial static assets."
+        },
+        {
+          "path": "frontend/src/components/MemePicker.tsx",
+          "operation": "create",
+          "description": "Create a meme picker overlay or modal that appears when user wants to send a meme. Display meme thumbnails from the library. Handle meme selection and insertion into chat messages. Use the blob-storage component to handle meme display via ExternalBlob.getDirectURL(). Verify the blob-storage component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useMemes.ts",
+          "operation": "create",
+          "description": "Create a custom hook to fetch and manage meme data. Call backend getAllMemes and getMemeLikes capabilities. Cache meme list locally. Provide method to like memes via backend likeMeme capability."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire MemePicker component into chat interface so it can be accessed during conversations."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Create controls for users to skip to next person, report users, or disconnect from chat",
+      "acceptanceCriteria": [
+        "Skip button immediately ends current chat and finds new match",
+        "Disconnect button exits the matching system entirely",
+        "Report button flags inappropriate behavior",
+        "All controls are easily accessible during chat"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ChatControls.tsx",
+          "operation": "create",
+          "description": "Create a chat controls component with Skip, Report, and Disconnect buttons. Wire Skip to call backend finishChat and getNextChatMatch capabilities. Wire Report to call backend reportUser capability. Wire Disconnect to call backend finishChat and dequeue capabilities. Place controls prominently in the chat interface."
+        },
+        {
+          "path": "frontend/src/hooks/useMatchmaking.ts",
+          "operation": "create",
+          "description": "Create a custom hook to manage matchmaking flow. Call backend enqueue to join waiting queue. Poll backend getNextChatMatch to check for matches. Handle skip logic by ending current chat and requesting next match. Handle disconnect by removing user from queue via dequeue capability."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire ChatControls component into the chat page layout so controls are accessible during active conversations."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Design a vibrant, playful UI with energetic colors, bold typography, and animated transitions that reflect internet meme culture",
+      "acceptanceCriteria": [
+        "Visual theme is cohesive across all screens",
+        "Design feels energetic and engaging",
+        "UI reflects modern internet culture aesthetics",
+        "Animations and interactions are smooth and fun"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles with vibrant color palette, bold typography with internet culture aesthetic, and smooth animated transitions. Define CSS variables for primary/secondary/accent colors with high saturation. Add keyframe animations for entrance effects and micro-interactions. Use the generated background image from frontend/public/assets/generated/background.dim_1920x1080.png as a background pattern."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind configuration with custom color scheme for brainrot aesthetic. Add custom font families with bold, playful options. Configure animation utilities for transitions and interactive effects. Define spacing and border radius values that complement the energetic design."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create a layout component that wraps all pages with consistent branding and navigation. Display the generated logo from frontend/public/assets/generated/logo.dim_256x256.png in the header. Apply cohesive styling and background patterns across all screens. Ensure visual consistency throughout the app."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire Layout component to wrap all routes and pages, ensuring consistent branding and navigation throughout the application."
+        },
+        {
+          "path": "frontend/src/pages/LandingPage.tsx",
+          "operation": "create",
+          "description": "Create landing page that introduces Brainrot Chat with vibrant branding and call-to-action to start chatting. Use the generated logo from frontend/public/assets/generated/logo.dim_256x256.png and background from frontend/public/assets/generated/background.dim_1920x1080.png. Provide button to enter matchmaking queue."
+        },
+        {
+          "path": "frontend/src/pages/WaitingPage.tsx",
+          "operation": "create",
+          "description": "Create waiting page displayed while user is in matchmaking queue. Show animated loading state with playful messaging. Use useMatchmaking hook to poll for matches. Navigate to ChatPage when match is found."
+        },
+        {
+          "path": "frontend/src/pages/ChatPage.tsx",
+          "operation": "create",
+          "description": "Create chat page that combines ChatWindow, MessageInput, ChatControls, and MemePicker components. Use useChat hook to manage active chat session. Display matched user's chat interface with all interactive features."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Set up routing for LandingPage, WaitingPage, and ChatPage. Register routes and navigation flow from landing to waiting queue to active chat."
+        }
+      ]
+    }
+  ]
+}

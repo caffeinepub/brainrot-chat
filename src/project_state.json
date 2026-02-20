@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "A social video chat app similar to Omegle where users can randomly meet people and share memes/brainrot content in a fun way",
+  "architectural_notes": [
+    "WebRTC for real-time video chat",
+    "Random user matching algorithm",
+    "Meme library or integration for quick sharing"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Playful logo with vibrant colors representing internet culture (logo.dim_256x256.png)\n- Collection of 8-10 popular brainrot meme images for the meme library (meme-1.dim_400x400.png, meme-2.dim_400x400.png, meme-3.dim_400x400.png, meme-4.dim_400x400.png, meme-5.dim_400x400.png, meme-6.dim_400x400.png, meme-7.dim_400x400.png, meme-8.dim_400x400.png)\n- Colorful abstract background pattern with internet aesthetic (background.dim_1920x1080.png)",
+  "existing_features": [
+    {
+      "id": "feature-implement-text-based-chat-interface-for-matched-users-to-communicate-in-real-time",
+      "title": "Implement text-based chat interface for matched users to communicate in real-time",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-meme-and-brainrot-content-library-that-users-can-browse-and-send-during-chats",
+      "title": "Add meme and brainrot content library that users can browse and send during chats",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-controls-for-users-to-skip-to-next-person-report-users-or-disconnect-from-chat",
+      "title": "Create controls for users to skip to next person, report users, or disconnect from chat",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-a-vibrant-playful-ui-with-energetic-colors-bold-typography-and-animated-transitions-that-reflect-internet-meme-culture",
+      "title": "Design a vibrant, playful UI with energetic colors, bold typography, and animated transitions that reflect internet meme culture",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Random video chat matching (Omegle-style)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Meme/brainrot content sharing during chats",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Create a random 1-on-1 chat matching system where users can be paired with strangers for conversations",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Implement user presence system to track online users and active chat sessions",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Brainrot Chat",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

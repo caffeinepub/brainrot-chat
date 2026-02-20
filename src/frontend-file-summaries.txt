@@ -1,0 +1,19 @@
+{
+  "frontend/src/App.tsx": "Main application component that sets up routing with TanStack Router, theme provider, and toast notifications for the three main pages (landing, waiting, chat).",
+  "frontend/src/components/Layout.tsx": "Root layout component that wraps all pages with a gradient background and decorative pattern from generated assets.",
+  "frontend/src/pages/LandingPage.tsx": "Landing page with brainrot aesthetic featuring the logo, call-to-action button for login/start, and feature highlights with vibrant gradients.",
+  "frontend/src/pages/WaitingPage.tsx": "Waiting room page that displays while searching for a chat match, with animated loading state and cancel option.",
+  "frontend/src/pages/ChatPage.tsx": "Main chat interface page that combines chat window, message input, controls, and meme picker for active conversations.",
+  "frontend/src/components/ChatWindow.tsx": "Scrollable chat window container that displays the message list with auto-scroll to newest messages.",
+  "frontend/src/components/MessageList.tsx": "Renders individual chat messages with different styling for sent/received messages, including text and inline meme display.",
+  "frontend/src/components/MessageInput.tsx": "Text input component with send button and meme picker trigger for composing and sending messages.",
+  "frontend/src/components/ChatControls.tsx": "Control buttons for skip, disconnect, and report actions during active chat sessions.",
+  "frontend/src/components/MemePicker.tsx": "Modal dialog displaying a grid of available memes for selection and sending in chat.",
+  "frontend/src/components/MemeLibrary.tsx": "Grid display component for browsing all available memes with like functionality (not currently used in main flow).",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations including memes, matchmaking, chat messages, and user actions.",
+  "frontend/src/hooks/useMemes.ts": "Custom hook that manages meme data fetching, caching, and provides helper functions for meme operations.",
+  "frontend/src/hooks/useMatchmaking.ts": "Custom hook managing the matchmaking flow including queue operations, match detection, and user reporting.",
+  "frontend/src/hooks/useChat.ts": "Custom hook for managing chat state, sending text/meme messages, and resetting chat sessions.",
+  "frontend/src/index.css": "Global styles with vibrant OKLCH color system featuring purple/pink gradients, custom animations, and brainrot aesthetic design tokens.",
+  "frontend/tailwind.config.js": "Tailwind configuration with custom fonts (Space Grotesk for headings), extended color palette, glow effects, and custom animations for the energetic UI."
+}

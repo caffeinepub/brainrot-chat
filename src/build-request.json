@@ -1,0 +1,144 @@
+{
+  "kind": "build_request",
+  "title": "Create random video chat app with meme sharing",
+  "projectName": "Brainrot Chat",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a random 1-on-1 chat matching system where users can be paired with strangers for conversations",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "meet people just like Omegle"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can join a waiting queue to be matched with another user",
+        "Matching happens automatically when two users are waiting",
+        "Users can skip to the next random person",
+        "Active chat sessions are tracked and managed"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement text-based chat interface for matched users to communicate in real-time",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "meet people just like Omegle"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Chat messages appear instantly for both users",
+        "Chat history is visible during the active session",
+        "Users can see when the other person is typing",
+        "Chat resets when skipping to next person"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add meme and brainrot content library that users can browse and send during chats",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "brainrot meme people"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can browse a collection of meme images",
+        "Users can send memes directly into the chat",
+        "Memes display inline with text messages",
+        "Meme library includes popular brainrot/internet culture content"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Create controls for users to skip to next person, report users, or disconnect from chat",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "just like Omegle but way more fun"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Skip button immediately ends current chat and finds new match",
+        "Disconnect button exits the matching system entirely",
+        "Report button flags inappropriate behavior",
+        "All controls are easily accessible during chat"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement user presence system to track online users and active chat sessions",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "meet people just like Omegle"
+        ]
+      },
+      "acceptanceCriteria": [
+        "System tracks which users are online",
+        "System prevents matching the same two users repeatedly",
+        "Inactive users are automatically removed from queue",
+        "Session cleanup happens when users disconnect"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Design a vibrant, playful UI with energetic colors, bold typography, and animated transitions that reflect internet meme culture",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "way more fun",
+          "brainrot"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Visual theme is cohesive across all screens",
+        "Design feels energetic and engaging",
+        "UI reflects modern internet culture aesthetics",
+        "Animations and interactions are smooth and fun"
+      ]
+    }
+  ],
+  "constraints": [
+    "Real-time video chat is not supported - use text-based chat only",
+    "WebSocket real-time communication is not supported - use polling or Internet Computer's query/update patterns",
+    "Do not integrate third-party authentication services",
+    "Do not use external databases or cloud services"
+  ],
+  "nonGoals": [
+    "Video or audio streaming functionality",
+    "User profiles or persistent accounts",
+    "Friend lists or contact management",
+    "Payment or monetization features",
+    "Content moderation AI or automated filtering"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Playful logo with vibrant colors representing internet culture (logo.dim_256x256.png)",
+      "Collection of 8-10 popular brainrot meme images for the meme library (meme-1.dim_400x400.png, meme-2.dim_400x400.png, meme-3.dim_400x400.png, meme-4.dim_400x400.png, meme-5.dim_400x400.png, meme-6.dim_400x400.png, meme-7.dim_400x400.png, meme-8.dim_400x400.png)",
+      "Colorful abstract background pattern with internet aesthetic (background.dim_1920x1080.png)"
+    ],
+    "edits": []
+  }
+}
